@@ -1,4 +1,5 @@
-import datetime
+from datetime import datetime
+from zoneinfo import ZoneInfo
 import streamlit as st
 from predict import predict_transaction
 
@@ -409,7 +410,7 @@ if st.button("🔍 Predict Transaction", use_container_width=True):
         "prediction": prediction,
         "confidence": confidence,
         "fraud_probability": fraud_probability,
-        "timestamp": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "timestamp": datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%d %b %Y, %I:%M:%S %p IST"),
     }
     st.session_state["sp_predicted_features"] = current_features
 
